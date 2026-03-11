@@ -395,6 +395,12 @@ app.get('/api/dashboard', async (c) => {
 })
 
 // ==================== FRONTEND ====================
+app.get('/favicon.ico', (c) => {
+  // Return a simple SVG favicon
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#6366f1"/><text x="16" y="23" text-anchor="middle" fill="white" font-size="20" font-family="sans-serif">AI</text></svg>`;
+  return c.body(svg, 200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=86400' })
+})
+
 app.get('/', (c) => {
   return c.html(getHTML())
 })
