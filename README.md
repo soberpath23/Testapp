@@ -1,151 +1,141 @@
-# AI Consultant Hub
+# AI Consultant Integration Hub
 
-**Complete Small Business AI Integration Management Platform**
-
-From first conversation to full AI-powered operation — every step covered.
+A comprehensive web application for AI consultants to manage the complete lifecycle of small business AI integration engagements - from first contact through full AI-powered operation.
 
 ## Overview
 
-AI Consultant Hub is a web application built for AI consultants who help small businesses integrate AI tools into their operations. It provides a structured 6-phase, 42-task methodology with built-in guidance, templates, checklists, and AI-assisted content generation for every single task.
-
-| Feature | Details |
-|---------|---------|
-| **Phases** | 6 structured phases |
-| **Tasks** | 42 complete tasks with checklists |
-| **Timeline** | 30-90 day rollout framework |
-| **AI Templates** | Custom templates for all 42 tasks |
+Based on the **AI Consultant Small Business Integration Task List** (6 Phases, 42 Tasks, 30-90 Day Rollout), this app provides a structured, guided workflow for every step of the consulting process.
 
 ## Features
 
+### Dashboard
+- Overview of all client engagements
+- Progress tracking across all phases
+- Recent activity feed
+- Completion percentage metrics
+
 ### Client Management
 - Add, edit, and delete clients
-- Track business details (industry, employee count, tech comfort, etc.)
-- Per-client progress tracking across all phases
+- Track business details (industry, size, tech comfort level)
+- Engagement status tracking (Discovery through Completed)
 
-### 6-Phase Task Management
+### 6-Phase Task System (42 Tasks)
 
-**Phase 1: First Contact & Business Discovery** (7 tasks)
-- Initial outreach, business understanding, pain point identification
-- Tech comfort assessment, tool inventory, goal setting
-- Consulting agreement/NDA
+| Phase | Name | Tasks | Description |
+|-------|------|-------|-------------|
+| **Phase 1** | First Contact & Business Discovery | 7 | Initial outreach, business understanding, pain points, tech assessment, goals, NDA |
+| **Phase 2** | Business Audit & AI Opportunity Assessment | 8 | Process mapping, automation/AI opportunities, data assessment, customer touchpoints, content workflow, audit report |
+| **Phase 3** | Strategy & AI Roadmap Development | 6 | Prioritization matrix, tool selection, 30/60/90 roadmap, cost/ROI analysis, presentation, sign-off |
+| **Phase 4** | Tool Setup & AI Integration | 8 | Account setup, system integration, automation workflows, chatbots, content generation, analytics, testing, refinement |
+| **Phase 5** | Team Training & Change Management | 6 | Role impact assessment, training materials, live sessions, fear/resistance management, AI champions, feedback loop |
+| **Phase 6** | Monitoring, Optimization & Ongoing Support | 7 | Performance monitoring, prompt refinement, new opportunities, monthly reports, AI landscape updates, quarterly reviews, final handoff |
 
-**Phase 2: Business Audit & AI Opportunity Assessment** (8 tasks)
-- Process mapping, automation opportunity identification
-- AI enhancement analysis, data quality assessment
-- Customer touchpoint evaluation, content workflow review
-- Reporting analysis, audit documentation
+### Per-Task Features
+- **Status tracking**: Not Started, In Progress, Completed, Skipped, Blocked
+- **Checklists**: Pre-built checklist items for each task
+- **Notes**: Free-form notes per task
+- **Assignment**: Assign tasks to team members
+- **Due dates**: Set target completion dates
+- **AI Assistant**: One-click generation of detailed templates, questionnaires, reports, and guides customized to the client
 
-**Phase 3: Strategy & AI Roadmap Development** (6 tasks)
-- Use case prioritization (impact vs. effort matrix)
-- AI tool research and selection
-- 30/60/90-day roadmap, cost/ROI analysis
-- Strategy presentation, sign-off
+### Supplementary Modules
+- **Business Processes**: Map and track business processes with automation/AI potential ratings
+- **AI Tools**: Track recommended, approved, and active AI tools with costs
+- **ROI Metrics**: Track baseline, current, and target values for time saved, cost savings, revenue impact, etc.
+- **Activity Log**: Automatic logging of all actions
 
-**Phase 4: Tool Setup & AI Integration** (8 tasks)
-- Account setup, system integration
-- Automation workflow building
-- AI communication tools, content generation setup
-- Analytics/reporting, testing, bug fixing
+### AI Assistant (42 Unique Templates)
+Every single task has a dedicated AI-generated output template. Click "Generate" on any task to get:
+- Phase 1: Intro emails, discovery questionnaires, pain point assessments, tech comfort surveys, tool inventories, SMART goals, agreement outlines
+- Phase 2: Process maps, automation matrices, AI enhancement guides, data assessments, customer touchpoint maps, content workflow analyses, reporting analysis, audit reports
+- Phase 3: Impact/effort matrices, tool comparisons, 30/60/90 roadmaps, cost/ROI analyses, presentation outlines, sign-off documents
+- Phase 4: Account setup checklists, integration architectures, automation workflow designs, chatbot configs, content generation systems, analytics dashboards, testing checklists, bug tracking
+- Phase 5: Role impact assessments, training material packages, live training session plans, fear/resistance talking points, AI champion programs, feedback loop systems
+- Phase 6: Performance monitoring frameworks, prompt audit guides, new opportunity assessments, monthly report templates, AI landscape briefs, quarterly review agendas, handoff documents
 
-**Phase 5: Team Training & Change Management** (6 tasks)
-- Role impact assessment, training material development
-- Live training sessions, fear/resistance management
-- AI champion program, feedback loop creation
+## Tech Stack
 
-**Phase 6: Monitoring, Optimization & Ongoing Support** (7 tasks)
-- Performance monitoring, prompt optimization
-- New opportunity identification, monthly reports
-- AI landscape updates, quarterly reviews
-- Final engagement handoff
-
-### AI Assistant
-Every single task (all 42) has a custom AI assistant that generates:
-- Pre-filled templates and frameworks
-- Questionnaires and assessment forms
-- Report templates and presentation outlines
-- Checklists and scoring matrices
-- Email templates and scripts
-- Agreement outlines and sign-off documents
-
-All templates are personalized with the client's business name, industry, and employee count.
-
-### Additional Tools
-- **Business Process Mapper** - Document and rate processes for automation/AI potential
-- **AI Tools Tracker** - Track recommended tools, costs, and setup status
-- **ROI Metrics Dashboard** - Track baseline → current → target with progress visualization
-- **Activity Log** - Track all changes and progress across clients
-
-### Task Features
-- Status tracking (Not Started, In Progress, Completed, Skipped, Blocked)
-- Interactive checklists with auto-completion
-- Notes per task
-- Due date assignment
-- AI-generated guidance on demand
-
-## URLs
-
-- **Live App**: [See deployment URL after Cloudflare deployment]
-- **API Base**: `/api/`
+- **Backend**: [Hono](https://hono.dev) - Lightweight web framework
+- **Database**: Cloudflare D1 (SQLite at the edge)
+- **Frontend**: Vanilla JS with Tailwind CSS + FontAwesome icons
+- **Hosting**: Cloudflare Pages
+- **Styling**: Glass-morphism UI with phase-specific color coding
 
 ## API Endpoints
 
 | Method | Path | Description |
 |--------|------|-------------|
-| GET | `/api/clients` | List all clients |
-| POST | `/api/clients` | Create new client (auto-creates 42 tasks) |
-| GET | `/api/clients/:id` | Get client details |
-| PUT | `/api/clients/:id` | Update client |
-| DELETE | `/api/clients/:id` | Delete client and all data |
-| GET | `/api/templates` | Get all 42 task templates |
-| GET | `/api/clients/:id/tasks` | Get client tasks (filter by `?phase=N`) |
-| PUT | `/api/tasks/:id` | Update task status/notes/data |
-| GET | `/api/clients/:id/processes` | List business processes |
-| POST | `/api/clients/:id/processes` | Add business process |
-| PUT | `/api/processes/:id` | Update process |
-| DELETE | `/api/processes/:id` | Delete process |
-| GET | `/api/clients/:id/tools` | List AI tools |
-| POST | `/api/clients/:id/tools` | Add AI tool |
-| PUT | `/api/tools/:id` | Update tool |
-| DELETE | `/api/tools/:id` | Delete tool |
-| GET | `/api/clients/:id/metrics` | List ROI metrics |
-| POST | `/api/clients/:id/metrics` | Add metric |
-| PUT | `/api/metrics/:id` | Update metric |
-| GET | `/api/clients/:id/activity` | Activity log |
-| GET | `/api/dashboard` | Dashboard stats |
+| `GET` | `/api/dashboard` | Dashboard stats and overview |
+| `GET` | `/api/clients` | List all clients |
+| `POST` | `/api/clients` | Create new client (auto-creates all 42 tasks) |
+| `GET` | `/api/clients/:id` | Get client details |
+| `PUT` | `/api/clients/:id` | Update client |
+| `DELETE` | `/api/clients/:id` | Delete client and all data |
+| `GET` | `/api/clients/:id/tasks` | Get all tasks for a client |
+| `PUT` | `/api/tasks/:id` | Update task status/notes/data |
+| `GET` | `/api/templates` | Get all 42 task templates |
+| `GET/POST` | `/api/clients/:id/processes` | Business processes CRUD |
+| `PUT/DELETE` | `/api/processes/:id` | Update/delete process |
+| `GET/POST` | `/api/clients/:id/tools` | AI tools CRUD |
+| `PUT/DELETE` | `/api/tools/:id` | Update/delete tool |
+| `GET/POST` | `/api/clients/:id/metrics` | ROI metrics CRUD |
+| `PUT/DELETE` | `/api/metrics/:id` | Update/delete metric |
+| `GET` | `/api/clients/:id/activity` | Activity log |
 
-## Tech Stack
+## Local Development
 
-- **Backend**: Hono framework on Cloudflare Workers
-- **Database**: Cloudflare D1 (SQLite)
-- **Frontend**: Vanilla JS SPA with Tailwind CSS
-- **Icons**: Font Awesome 6
-- **Deployment**: Cloudflare Pages
+```bash
+# Install dependencies
+npm install
 
-## Data Architecture
+# Build
+npm run build
 
-### Tables
-- `clients` - Business client records
-- `task_templates` - 42 pre-seeded task definitions
-- `client_tasks` - Per-client task progress and data
-- `activity_log` - Change tracking
-- `business_processes` - Process mapping (Phase 2)
-- `ai_tools` - Tool recommendations (Phases 3-4)
-- `roi_metrics` - ROI tracking (Phase 6)
+# Run locally with D1
+npm run dev:sandbox
 
-## User Guide
-
-1. **Start** - Open the app and click "New Client"
-2. **Add Client** - Enter business name, owner, industry, employee count
-3. **Work Through Phases** - Click on a client, then navigate phases
-4. **Use Checklists** - Check off items as you complete them
-5. **Generate AI Content** - Click the AI button on any task for instant templates
-6. **Track Progress** - Dashboard shows overall progress across all clients
-7. **Map Processes** - Use the Process Mapper in Phase 2 view
-8. **Track Tools** - Use the AI Tools tracker in Phase 3-4 views
-9. **Monitor ROI** - Use Metrics in Phase 6 view
+# Or use PM2
+pm2 start ecosystem.config.cjs
+```
 
 ## Deployment
 
+```bash
+# Build and deploy to Cloudflare Pages
+npm run deploy
+```
+
+## Database
+
+The app uses Cloudflare D1 with auto-initialization. Tables are created automatically on first request and all 42 task templates are seeded automatically.
+
+### Tables
+- `clients` - Client information and engagement status
+- `task_templates` - 42 pre-defined task templates across 6 phases
+- `client_tasks` - Per-client task progress and data
+- `activity_log` - Automatic action logging
+- `business_processes` - Mapped business processes
+- `ai_tools` - Recommended and active AI tools
+- `roi_metrics` - ROI tracking and measurements
+
+## Project Structure
+
+```
+webapp/
+├── src/
+│   └── index.tsx          # Complete app (API + frontend)
+├── migrations/
+│   └── 0001_initial_schema.sql
+├── seed.sql               # Task template seed data
+├── ecosystem.config.cjs   # PM2 configuration
+├── wrangler.jsonc         # Cloudflare config
+├── vite.config.ts         # Vite build config
+├── package.json
+└── README.md
+```
+
+## Status
+
 - **Platform**: Cloudflare Pages
-- **Status**: Active (local development)
+- **Status**: Active
 - **Last Updated**: 2026-03-11
